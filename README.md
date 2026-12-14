@@ -30,4 +30,5 @@ zips it as `out/foreknowledge-<version>.zip`. It needs the .NET 10 SDK.
 
 ## License
 
-Apache-2.0 (see `LICENSE`).
+Public domain, under the [Unlicense](LICENSE), except `core-patch/*.patch`: they change LocalExile's source, so they
+stay under LocalExile's GPL-2.0 license.
