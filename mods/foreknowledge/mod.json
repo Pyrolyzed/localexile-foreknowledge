@@ -1,0 +1,58 @@
+{
+  "id": "foreknowledge",
+  "name": "Foreknowledge",
+  "description": "Adds Foreknowledge, a T1 unique Lapis Amulet in the general drop pool that lets its wearer ignore all level requirements.",
+  "author": "Pyrolyzed",
+  "version": "1.1.0",
+  "compatibleClientVersions": [
+    "0.7.3-beta"
+  ],
+  "kind": "feature",
+  "depends": [
+    "Game"
+  ],
+  "leagues": "all",
+  "enabled": true,
+  "nativeClient": {
+    "required": true,
+    "sdkVersionRange": ">=1.6.0 <2.0.0",
+    "supportedBuilds": [
+      "3.29.3d",
+      "3.29.3c"
+    ],
+    "assembly": "foreknowledge.Client.dll",
+    "payloadDir": "client-assets",
+    "overlays": [
+      "Metadata/StatDescriptions/Mods/foreknowledge/stat_descriptions.txt",
+      "Metadata/StatDescriptions/Mods/foreknowledge/advanced_mod_stat_descriptions.txt"
+    ],
+    "replaces": [
+      "Metadata/Items/Equipment.it"
+    ],
+    "datPatches": [
+      "patches/foreknowledge.datpatch.json"
+    ],
+    "rawAccess": true,
+    "rawAccessJustification": "Post-hooks the client's gem level requirement (0x142476ac0) to return 0 while the local player wears Foreknowledge, so the client lets such gems be socketed and does not draw them red; the server half waives the same requirement.",
+    "customOpcodes": [],
+    "gealBuiltins": [],
+    "customControls": [],
+    "contentRegistries": [
+      {
+        "table": "Words",
+        "entryId": "Foreknowledge",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "UniqueAmuletForeknowledge",
+        "mode": "append"
+      },
+      {
+        "table": "Mods",
+        "entryId": "ForeknowledgeIgnoreLevelRequirementsUnique__1",
+        "mode": "append"
+      }
+    ]
+  }
+}
