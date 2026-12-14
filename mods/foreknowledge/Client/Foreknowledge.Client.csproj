@@ -21,11 +21,12 @@
     <GenerateDependencyFile>false</GenerateDependencyFile>
 
     <NativeModsRoot Condition="'$(NativeModsRoot)' == '' and Exists('$(MSBuildThisFileDirectory)..\..\..\..\NativeMods\src\LocalExile.Client.Sdk\LocalExile.Client.Sdk.csproj')">$(MSBuildThisFileDirectory)..\..\..\..\NativeMods\</NativeModsRoot>
+    <NativeModsRoot Condition="'$(NativeModsRoot)' == '' and Exists('$(MSBuildThisFileDirectory)..\..\..\..\LocalExile-ClientExtender\src\LocalExile.Client.Sdk\LocalExile.Client.Sdk.csproj')">$(MSBuildThisFileDirectory)..\..\..\..\LocalExile-ClientExtender\</NativeModsRoot>
     <NativeModsDir Condition="'$(NativeModsRoot)' != ''">$([MSBuild]::EnsureTrailingSlash('$(NativeModsRoot)'))</NativeModsDir>
     <_SdkProjectPath Condition="'$(NativeModsDir)' != ''">$(NativeModsDir)src\LocalExile.Client.Sdk\LocalExile.Client.Sdk.csproj</_SdkProjectPath>
 
     <!-- My Mods/<repo>/mods/foreknowledge/Client beside a LocalExile folder, or LocalExile-Mods/mods/foreknowledge/Client beside LocalExile/. -->
-    <_LocalExileGuess Condition="'$(LocalExileRoot)' == '' and Exists('$(MSBuildThisFileDirectory)..\..\..\..\..\LocalExile\Client\nativemods-host\LocalExile.Client.Sdk.dll')">$(MSBuildThisFileDirectory)..\..\..\..\..\LocalExile\</_LocalExileGuess>
+    <_LocalExileGuess Condition="'$(LocalExileRoot)' == '' and Exists('$(MSBuildThisFileDirectory)..\..\..\..\..\LocalExile-Dev\Client\nativemods-host\LocalExile.Client.Sdk.dll')">$(MSBuildThisFileDirectory)..\..\..\..\..\LocalExile-Dev\</_LocalExileGuess>
     <_LocalExileGuess Condition="'$(LocalExileRoot)' == '' and '$(_LocalExileGuess)' == '' and Exists('$(MSBuildThisFileDirectory)..\..\..\..\LocalExile\Client\nativemods-host\LocalExile.Client.Sdk.dll')">$(MSBuildThisFileDirectory)..\..\..\..\LocalExile\</_LocalExileGuess>
     <_LocalExileDir Condition="'$(LocalExileRoot)' != ''">$([MSBuild]::EnsureTrailingSlash('$(LocalExileRoot)'))</_LocalExileDir>
     <_LocalExileDir Condition="'$(LocalExileRoot)' == ''">$(_LocalExileGuess)</_LocalExileDir>
