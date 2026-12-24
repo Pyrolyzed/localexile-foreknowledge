@@ -11,7 +11,7 @@ A new unique amulet for LocalExile.
 > *and lends you the strength of who you will become.*
 
 - Base: **Lapis Amulet**, with its usual implicit.
-- Art: the **Ashes of the Stars** icon.
+- Art: its own icon, a star-filled jet oval on a dark blue medallion with sapphire and jade points.
 - Drops: anywhere in the general unique drop pool, at chase-unique (T1) rarity: the same weight Headhunter and
   Mageblood have in LocalExile (`0.00112`; Ruthless `0.047`). Change it in the settings.
 - Its own level requirement is always waived, so a character of any level can put it on.
@@ -47,28 +47,26 @@ Editable in Waypoint or in `data/mods/foreknowledge.json`:
 
 ## Requirements
 
-- LocalExile **0.7.3-beta**.
+- LocalExile **0.8.0** or later (it sends unique items' flavour text, which the mod uses).
 - The client extender (**LECE 1.6.0** or later) through **Waypoint**: the amulet's name, its modifier text, its art and
   its flavour text are new client data, which Waypoint merges into `Client/Mods/.merged-cache/` when it installs the
   mod (`client-assets/patches/foreknowledge.datpatch.json`). Without it the client does not know the item.
 - Both client builds LocalExile supports (3.29.3c and 3.29.3d).
-- Two core patches, installed together by `core-patch\install-core-patches.ps1` (LocalExile closed):
-  `requirement-level-hook.patch` adds `GameEvents.RequirementLevel`, the level the server's gem and item level checks
-  compare against, and `unique-flavour-text.patch` (below). The server script needs both to compile. For the EX-citing
-  fork (which already sends flavour text), `fork-patch/requirement-level-hook.patch` is the same hook against its
-  `local-bugfixes` branch: `git apply -3` it there and rebuild.
-- `unique-flavour-text.patch`: the client shows a unique's flavour text only when the server sends its `FlavourText` key with
-  the item, and LocalExile 0.7.3-beta never does. The patch is the flavour text part of upstream commit `6351574`
-  (merged after 0.7.3-beta), so it also brings back the flavour text of every stock unique. It adds
-  `Item.FlavourTextHashOf`, which the server script needs to compile. One change from upstream: a resolver that returns
-  0 keeps the automatic lookup, so a mod overriding one item does not blank every other unique.
+- On LocalExile **0.8.0 to 0.9.1 only**, one core patch, `core-patch/requirement-level-hook.patch`: it adds
+  `GameEvents.RequirementLevel`, the level the server's gem and item level checks compare against, and the server script
+  needs it to compile. The repository's README says how to install it (LocalExile closed). LocalExile **0.10.0** and later
+  have the hook built in: do not install the patch there.
 
 ## How it is made
 
 - **Client** (`client-assets/patches/foreknowledge.datpatch.json`): a `Words` row for the name, a `Mods` row whose stat
   is the dead stock stat row 2744 (`allocateDeadStat`, with the stat description "Ignore all level requirements"), an
-  `ItemVisualIdentity` row that copies Ashes of the Stars' icon under its own hash, and the unused test flavour text
-  row `TestUniqueRing1` re-pointed at that icon (Waypoint cannot append `FlavourText` rows).
+  `ItemVisualIdentity` row cloned from Ashes of the Stars' with the mod's own icon and hash, and the unused test
+  flavour text row `TestUniqueRing1` re-pointed at that icon (Waypoint cannot append `FlavourText` rows).
+- **Icon** (`client-assets/Art/2DItems/Amulets/Mods/Foreknowledge/`): an original render, inspired by Magic's Moxen,
+  Ashes of the Stars and Astramentis. `python art/render_variants.py mox --out art/variants` at the repository root draws
+  it (needs numpy and Pillow); it is then converted from `art/variants/mox-80.png` with LECE's asset
+  pipeline: `convert-dds --in art/variants/mox-80.png --out Foreknowledge.dds --format rgba8`.
 - **Modifier text** (`client-assets/Metadata/...`): the stock `stat_descriptions.txt` already describes stat 2744 as
   "0% of Attack Damage Leeched as Life against Chilled Enemies", and the game never reads the description file the
   `allocateDeadStat` step generates. So the mod replaces `Metadata/Items/Equipment.it` (the stock file, with only its two
@@ -76,6 +74,10 @@ Editable in Waypoint or in `data/mods/foreknowledge.json`:
   `.../advanced_mod_stat_descriptions.txt`. Each `include`s the stock file and redefines only stat 2744, the way GGG's
   own `advanced_mod_stat_descriptions.txt` overrides `stat_descriptions.txt`. Another client mod that also replaces
   `Equipment.it` would conflict with this one.
+- **Modifier hash:** 3570 since 1.1.1. The old one (29038) could clash with a row of EXciting Items, and then Waypoint
+  built no client tables for any mod. Saved items name their modifiers by id, so a Foreknowledge from before 1.1.1
+  keeps working, but **close LocalExile before updating from 1.1.0**: an amulet the running server has loaded still
+  has the old hash, and would be saved with a broken or wrong modifier.
 - **Server** (`Server/Foreknowledge.cs`, a script mod): registers the same name, icon and modifier with LocalExile's
   catalogs, adds the unique with its drop weights (`UniqueCatalog.RegisterOverlay`), and wraps
   `Item.LevelRequirementOf`, which LocalExile documents as the place a mod waives level requirements. It also wraps

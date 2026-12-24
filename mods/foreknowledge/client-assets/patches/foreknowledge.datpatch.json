@@ -42,7 +42,7 @@
           "cloneFromId": "UniqueAmulet69",
           "fields": {
             "Id": "UniqueAmuletForeknowledge",
-            "DDSFile": "Art/2DItems/Amulets/MasterOfGems.dds",
+            "DDSFile": "Art/2DItems/Amulets/Mods/Foreknowledge/Foreknowledge.dds",
             "HASH16": 36632,
             "Pickup_AchievementItemsKeys": [],
             "Identify_AchievementItemsKeys": [],
@@ -60,7 +60,7 @@
           "cloneFromId": "LocalNoAttributeRequirementsUnique__1",
           "fields": {
             "Id": "ForeknowledgeIgnoreLevelRequirementsUnique__1",
-            "HASH16": 29038,
+            "HASH16": 3570,
             "Name": "",
             "Level": 1,
             "Domain": 1,

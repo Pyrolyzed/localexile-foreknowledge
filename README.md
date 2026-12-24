@@ -11,12 +11,13 @@ A mod for [LocalExile](https://github.com/LocalExile/LocalExile), laid out like
 
 - **From this repository:** in Waypoint's **Browse**, add `https://github.com/Pyrolyzed/localexile-foreknowledge` from the ⋮
   menu. A LocalExile *release* installs a mod from its GitHub release: the tag `<id>-v<version>` (for example
-  `foreknowledge-v1.1.0`) with the asset `<id>-<version>.zip` (`foreknowledge-1.1.0.zip`), holding what goes into
+  `foreknowledge-v1.1.1`) with the asset `<id>-<version>.zip` (`foreknowledge-1.1.1.zip`), holding what goes into
   `Mods/Binaries/<id>/`.
 - **From a folder:** run `.\build.ps1`, then **My Mods** → ⋮ → **Install from folder…**, and pick `out/foreknowledge`
   (not `mods/foreknowledge`: Waypoint would take the client source in `Client/` for client files).
-- **Core patch** (`core-patch/requirement-level-hook.patch`, adds `GameEvents.RequirementLevel`; against upstream
-  `main`). Close LocalExile first.
+- **Core patch, LocalExile 0.8.0 to 0.9.1 only** (`core-patch/requirement-level-hook.patch`, adds
+  `GameEvents.RequirementLevel`). LocalExile 0.10.0 and later have it built in, and the patch does not apply there. Close
+  LocalExile first.
   - Source install: `git apply <path>\core-patch\requirement-level-hook.patch`, then `dotnet build GameServer.slnx`.
   - Release install: `core-patch\install-core-patches.ps1 -LocalExile <your LocalExile folder>`.
 

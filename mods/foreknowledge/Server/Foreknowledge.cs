@@ -6,8 +6,8 @@ using GameServer.Modding;
 //
 // The client half (client-assets/patches/foreknowledge.datpatch.json, merged by Waypoint through LECE) gives the client
 // the unique's name (Words), its modifier (Mods, on a dead Stats slot with the "Ignore all level requirements" stat
-// description), its art (an ItemVisualIdentity clone of Ashes of the Stars') and its flavour text. The constants below
-// must stay equal to the values in that file.
+// description), its art (an ItemVisualIdentity clone of Ashes of the Stars' with the mod's own icon) and its flavour
+// text. The constants below must stay equal to the values in that file.
 //
 // This server half registers the same modifier, art and name with the server's catalogs, puts the unique in the general
 // unique drop pool at chase-unique (T1) weight, and waives level requirements for whoever wears it, through
@@ -29,7 +29,7 @@ public sealed class ForeknowledgeMod : IMod, IDisposable
     public const string StatId = "old_do_not_use_life_leech_from_attack_damage_permyriad_vs_chilled_enemies";
     public const string Flavour = "It remembers a future you have not yet lived,\r\nand lends you the strength of who you will become.";
     // FlavourText HASH16 of the row the datpatch gives the flavour text. The client shows a unique's flavour text only when
-    // the server sends this key with the item (Item.FlavourTextHashOf, core-patch/unique-flavour-text.patch). The server's
+    // the server sends this key with the item (Item.FlavourTextHashOf). The server's
     // own copy of the client tables lacks the mod's row, so its automatic visual -> flavour lookup cannot find it.
     public const ushort FlavourHash = 36632;
 

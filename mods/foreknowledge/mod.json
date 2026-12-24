@@ -3,9 +3,10 @@
   "name": "Foreknowledge",
   "description": "Adds Foreknowledge, a T1 unique Lapis Amulet in the general drop pool that lets its wearer ignore all level requirements.",
   "author": "Pyrolyzed",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "compatibleClientVersions": [
-    "0.8.0-main.202612131827"
+    "0.8.0-main.202612131827",
+    "0.10.0-beta"
   ],
   "kind": "feature",
   "depends": [
